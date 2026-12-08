@@ -1,0 +1,627 @@
+/* Настройки шапки */
+header {
+    background-size: cover;
+    background-position: center;
+    background-image: url("../images/background.jpg");
+
+    /* ИЗМЕНЕНО: Вычитаем 80px (40px сверху + 40px снизу), чтобы шапка не становилась слишком длинной */
+    min-height: calc(100vh - 40px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Или flex-start, как у тебя было */
+    position: relative;
+    padding: 40px 20px 20px 20px;
+    box-sizing: border-box;
+
+    /* НОВЫЕ СТРОКИ ДЛЯ ОФОРМЛЕНИЯ КАК КАРТОЧКИ: */
+    margin: 20px 20px; /* Такие же отступы, как у остальных секций */
+    border-radius: 30px; /* Такое же скругление углов */
+    overflow: hidden; /* ВАЖНО: чтобы фоновая картинка не вылезала за скругленные углы */
+    border: 1px solid #222222; /* Рамка для единообразия */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8); /* Тень, чтобы шапка парила */
+}
+
+.logo-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* Добавь это: */
+.logo-container img {
+    width: 156px; /* Ширина логотипа. Подбери нужную (например, 50px, 80px, 100px) */
+    height: auto; /* Высота подстроится автоматически, чтобы не искажать пропорции */
+    border-radius: 50%; /* Если логотип квадратный, это сделает его круглым (убери, если не надо) */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* Небольшая тень для красоты */
+}
+
+/* Отступ для навигации, чтобы поднять её выше */
+.main-nav {
+    /* Вырываем навигацию из потока и прибиваем к верху */
+    position: absolute;
+    top: 40px; /* Это расстояние от верхнего края шапки. Можешь менять на 20px, 50px и т.д. */
+    left: 50%; /* Центрируем по горизонтали */
+    transform: translateX(-50%); /* Точное центрирование */
+
+    /* Старый margin-bottom нужно убрать, он больше не нужен */
+    margin-bottom: 0;
+}
+
+/* Панель навигации */
+.main-nav ul {
+    list-style-type: none;
+    padding: 20px 40px;
+    margin: 0;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* Кнопки */
+.main-nav ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.main-nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Заголовок */
+/* Заголовок */
+header hgroup {
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Отдельно настраиваем имя */
+header hgroup h1 {
+    font-size: 64px; /* Ваш огромный заголовок */
+}
+
+/* Отдельно настраиваем слово Portfolio */
+header hgroup p {
+    font-size: 32px; /* Для "Portfolio" 64px будет слишком много, начните с 32px */
+    letter-spacing: 2px;
+}
+/* Контейнер для стрелки */
+/* Контейнер для стрелки */
+.arrow-down {
+    margin-top: 150px;
+    text-align: center;
+
+    /* НОВЫЕ СТРОЧКИ: */
+    position: relative;
+    left: -10px; /* Сдвигаем стрелку влево на 20 пикселей */
+}
+
+/* Настройки ссылки и плавность анимации */
+.arrow-down a {
+    display: inline-block;
+    transition: transform 0.3s ease; /* Плавное движение */
+    cursor: pointer;
+}
+
+/* Эффект при наведении (дергание вниз) */
+.arrow-down a:hover {
+    transform: translateY(15px); /* Сдвигает стрелку на 15 пикселей вниз */
+}
+
+/* Если используете картинку (img) вместо SVG, добавьте это: */
+.scroll-arrow {
+    width: 40px;
+    height: auto;
+}
+/* Контейнер для стрелки */
+.arrow-down {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Круглая кнопка вокруг стрелки */
+.arrow-down a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 86px;  /* Ширина круга */
+    height: 86px; /* Высота круга */
+    border: 4px solid rgba(255, 255, 255, 0.5); /* Полупрозрачная белая рамка */
+    border-radius: 50%; /* Делает форму идеально круглой */
+    color: white; /* Цвет самой стрелки (SVG) */
+    transition: all 0.3s ease;
+
+    /* Запускаем анимацию: название, длительность 2с, бесконечно, плавно */
+    animation: bounce-arrow 2s infinite ease-in-out;
+}
+
+/* Эффект при наведении на круг */
+.arrow-down a:hover {
+    animation-play-state: paused; /* Останавливаем анимацию при наведении */
+    border-color: rgba(255, 255, 255, 1); /* Делаем рамку ярче */
+    background-color: rgba(255, 255, 255, 0.1); /* Легкая подсветка внутри */
+    transform: scale(1.1); /* Немного увеличиваем круг */
+}
+
+/* Настройки для самой SVG-стрелки внутри */
+.arrow-down svg {
+    width: 56px;
+    height: 56px;
+}
+
+/* Сама анимация "дергания" */
+@keyframes bounce-arrow {
+    0%, 100% {
+        transform: translateY(0); /* Исходное положение */
+    }
+    50% {
+        transform: translateY(8px); /* Стрелка опускается вниз на 12 пикселей */
+    }
+}
+/* =========================================
+   Footer Component (Обновленный)
+   ========================================= */
+
+.footer {
+    background-color: rgb(0 0 0);
+    color: #000000;
+    padding: 40px 20px 20px; /* Сверху 40, по бокам 20, снизу 20 */
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Верхняя часть --- */
+.footer-top {
+    display: flex;
+    justify-content: space-between; /* Расталкивает лого и адрес по краям */
+    align-items: center;
+    border-bottom: 1px solid #ccc; /* Та самая линия-разделитель */
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo {
+    width: 140px;  /* Ширина */
+    height: 86px; /* Высота */
+    /* Эта строчка уберет черный фон картинки */
+    mix-blend-mode: screen;
+
+}
+
+/* Настройки для адреса */
+.footer-address {
+    font-style: normal; /* Убираем стандартный курсив тега address */
+    font-size: 15px;
+    color: white;
+    text-align: right; /* Текст прижат вправо */
+}
+
+/* --- Нижняя часть (Копирайт) --- */
+.footer-bottom {
+    text-align: center; /* Выравнивание по центру */
+    font-size: 12px; /* Маленький шрифт */
+    color: white;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-bottom a {
+    color: #3b9f9f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* --- Адаптив для мобильных телефонов --- */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column; /* На телефоне ставим друг под другом */
+        gap: 20px;
+    }
+
+    .footer-address {
+        text-align: center; /* На телефоне адрес по центру */
+        font-size: 14px;
+    }
+}
+/* =========================================
+   Секция Welcome
+   ========================================= */
+/* =========================================
+   Секция Welcome
+   ========================================= */
+.welcome-section {
+    background-color: #000000;
+    color: #ffffff;
+    /* БЫЛО: padding: 120px 20px; */
+    /* СТАЛО: уменьшили верхний отступ до 60px, чтобы текст поднялся выше */
+    padding: 60px 20px 100px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.welcome-section .container {
+    max-width: 900px; /* Немного расширили контейнер для крупного текста */
+    text-align: center;
+}
+
+.my-name {
+    /* БЫЛО: font-size: 2.5rem; */
+    font-size: 4rem; /* Сделали имя значительно больше */
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.my-roles {
+    color: #a0a0a0;
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* БЫЛО: font-size: 1rem; */
+    font-size: 1.2rem; /* Увеличили подзаголовок */
+}
+
+.my-bio {
+    /* БЫЛО: font-size: 1.1rem; */
+    font-size: 1.2rem; /* Увеличили основной текст */
+    line-height: 1.4;
+    color: #d1d1d1;
+    /* БЫЛО: max-width: 600px; */
+    max-width: 700px; /* Расширили, чтобы текст не был слишком узким */
+    margin: 0 auto;
+}
+
+.welcome-content {
+    animation: fadeIn 1.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* =========================================
+   Секция Skills
+   ========================================= */
+.skills-section {
+    background-color: #000000;
+    padding: 100px 20px;
+    color: #ffffff;
+    /* Чтобы секция не прилипала к предыдущей, если фон одинаковый */
+    border-top: 1px solid #111111;
+}
+
+.skills-section .container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-heading {
+    font-family: serif; /* Шрифт с засечками для заголовков */
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 60px;
+}
+
+.skills-grid {
+    display: grid;
+    /* Адаптивная сетка: карточки сами выстроятся в ряд */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.skill-card {
+    background-color: #0a0a0a; /* Почти черный фон */
+    border: 1px solid #222222; /* Тонкая серая рамка */
+    padding: 40px 30px;
+    border-radius: 12px;
+    transition: all 0.4s ease; /* Плавная анимация */
+}
+/* Стили для иконок */
+.skill-icon {
+    margin-bottom: 25px;
+    color: #888888; /* Начальный цвет иконок (серый) */
+    transition: color 0.4s ease, transform 0.4s ease;
+}
+
+/* Размер самих SVG-иконок */
+.skill-icon svg {
+    width: 50px;
+    height: 50px;
+}
+
+/* Эффект при наведении: иконка становится белой и чуть увеличивается */
+.skill-card:hover .skill-icon {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.skill-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.skill-card p {
+    color: #888888; /* Серый текст для описания */
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Эффект при наведении мыши */
+.skill-card:hover {
+    border-color: #555555; /* Рамка становится светлее */
+    transform: translateY(-8px); /* Карточка приподнимается */
+    background-color: #111111; /* Фон чуть светлеет */
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.05); /* Легкая тень */
+}
+/* =========================================
+   Секция Portfolio
+   ========================================= */
+.portfolio-section {
+    background-color: #000000;
+    padding: 100px 20px;
+    color: #ffffff;
+    border-top: 1px solid #111111;
+}
+
+.portfolio-section .container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.portfolio-grid {
+    display: grid;
+    /* Жестко задаем 3 колонки одинакового размера */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Делаем сайт адаптивным: если экран меньше 900px, карточки встанут по 2 */
+@media (max-width: 900px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Если экран телефона (меньше 600px), карточки встанут в одну колонку */
+@media (max-width: 600px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.portfolio-item {
+    position: relative;
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    /* БЫЛО: aspect-ratio: 4 / 3; */
+    aspect-ratio: 1 / 1; /* Сделали их квадратными! Теперь они будут большими и высокими */
+    text-decoration: none;
+    border: 1px solid #222222;
+}
+
+.portfolio-item img,
+.portfolio-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(0.6);
+    transition: all 0.5s ease;
+}
+
+/* Текст, который появляется поверх картинки */
+.portfolio-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    box-sizing: border-box;
+    opacity: 0; /* Изначально текст скрыт */
+    transform: translateY(10px); /* И немного опущен вниз */
+    transition: all 0.4s ease;
+}
+
+.portfolio-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.portfolio-info p {
+    margin: 0;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- ЭФФЕКТ ПРИ НАВЕДЕНИИ --- */
+.portfolio-item:hover img,
+.portfolio-item:hover video {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.05);
+}
+
+.portfolio-item:hover .portfolio-info {
+    opacity: 1; /* Текст появляется */
+    transform: translateY(0); /* И встает на место */
+}
+/* =========================================
+   Секция Contact
+   ========================================= */
+/* =========================================
+   Секция Contact
+   ========================================= */
+.contact-section {
+    background-color: #000000;
+    padding: 100px 20px 150px 20px;
+    color: #ffffff;
+    text-align: center;
+    border-top: 1px solid #111111;
+}
+
+.contact-section .container {
+    max-width: 700px; /* Сделали чуть уже для формы */
+    margin: 0 auto;
+}
+
+.contact-text {
+    font-size: 1.2rem;
+    color: #a0a0a0;
+    margin-bottom: 50px;
+    line-height: 1.8;
+}
+
+/* --- Стили формы --- */
+.contact-form {
+    text-align: left;
+    margin-bottom: 60px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1; /* Поля Имя и Email станут в один ряд пополам */
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #888888;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background-color: #0a0a0a; /* Темный фон полей */
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 15px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #888888; /* Подсветка при клике */
+    background-color: #111111;
+}
+
+.form-group textarea {
+    resize: vertical; /* Чтобы можно было растягивать только вниз */
+}
+
+/* Кнопка отправки */
+.contact-btn {
+    display: block;
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 18px 50px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    margin-top: 10px;
+}
+
+.contact-btn:hover {
+    background-color: #a0a0a0;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Ссылки на соцсети */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.social-links a {
+    color: #666666;
+    text-decoration: none;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #ffffff;
+}
+/* =========================================
+   Оформление секций как "карточек"
+   ========================================= */
+.welcome-section,
+.skills-section,
+.portfolio-section,
+.contact-section {
+    background-color: #111111; /* Карточки темно-серые */
+    margin: 40px 20px;
+    border-radius: 30px;
+    border: 1px solid #222222; /* Легкая рамка */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
